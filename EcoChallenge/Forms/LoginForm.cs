@@ -1,13 +1,17 @@
 using System;
 using System.Windows.Forms;
+using EcoChallenge.Repositories;
 
 namespace EcoChallenge.Forms
 {
     public partial class LoginForm : Form
     {
+        private readonly IUserRepository userRepository;
+
         public LoginForm()
         {
             InitializeComponent();
+            userRepository = new UserRepository();
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
@@ -28,18 +32,25 @@ namespace EcoChallenge.Forms
                 return;
             }
 
-            // Simulación de login (en producción se conectaría a BD)
-            if (username == "admin" && password == "123")
+            try
             {
-                MessageBox.Show("Inicio de sesión exitoso.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                // Navegar al formulario principal
-                MainForm mainForm = new MainForm();
-                mainForm.Show();
-                this.Hide();
+                // Validar credenciales contra la base de datos
+                if (userRepository.ValidateCredentials(username, password))
+                {
+                    MessageBox.Show("Inicio de sesión exitoso.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    // Navegar al formulario principal
+                    MainForm mainForm = new MainForm(userRepository.GetByUsername(username));
+                    mainForm.Show();
+                    this.Hide();
+                }
+                else
+                {
+                    MessageBox.Show("Credenciales incorrectas.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Credenciales incorrectas.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Error al iniciar sesión: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
