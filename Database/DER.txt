@@ -1,0 +1,52 @@
+Diagrama Entidad-Relación (DER) Conceptual para EcoChallenge
+
+Entidades y Atributos:
+
+1. Users (Usuarios)
+   - UserId: INT (PK, IDENTITY)
+   - Username: NVARCHAR(50) (NOT NULL, UNIQUE)
+   - Email: NVARCHAR(100) (NOT NULL, UNIQUE)
+   - PasswordHash: NVARCHAR(255) (NOT NULL)
+   - TotalPoints: INT (DEFAULT 0)
+   - CreatedDate: DATETIME (DEFAULT GETDATE())
+
+2. Missions (Misiones)
+   - MissionId: INT (PK, IDENTITY)
+   - Title: NVARCHAR(100) (NOT NULL)
+   - Description: NVARCHAR(500) (NOT NULL)
+   - RewardPoints: INT (NOT NULL)
+   - MissionType: NVARCHAR(20) (NOT NULL, CHECK: 'Daily' o 'Weekly')
+   - IsActive: BIT (DEFAULT 1)
+
+3. UserMissions (Relación Usuario-Misión)
+   - UserMissionId: INT (PK, IDENTITY)
+   - UserId: INT (FK -> Users.UserId)
+   - MissionId: INT (FK -> Missions.MissionId)
+   - AssignedDate: DATETIME (DEFAULT GETDATE())
+   - CompletedDate: DATETIME (NULL)
+   - Status: NVARCHAR(20) (DEFAULT 'Pending', CHECK: 'Pending', 'Completed', 'Expired')
+
+4. Rewards (Recompensas)
+   - RewardId: INT (PK, IDENTITY)
+   - UserId: INT (FK -> Users.UserId)
+   - RewardType: NVARCHAR(50) (NOT NULL)
+   - Description: NVARCHAR(200) (NOT NULL)
+   - PointsRequired: INT (NOT NULL)
+   - IsRedeemed: BIT (DEFAULT 0)
+   - RedeemedDate: DATETIME (NULL)
+
+Relaciones:
+
+- Users --(1:N)-- UserMissions: Un usuario puede tener múltiples misiones asignadas
+- Missions --(1:N)-- UserMissions: Una misión puede ser asignada a múltiples usuarios
+- Users --(1:N)-- Rewards: Un usuario puede tener múltiples recompensas
+
+Normalización: Todas las tablas están en 3FN
+- 1FN: Todos los atributos son atómicos
+- 2FN: No hay dependencias parciales de PK
+- 3FN: No hay dependencias transitivas
+
+Restricciones:
+- Username y Email únicos en Users
+- MissionType limitado a 'Daily' o 'Weekly'
+- Status en UserMissions limitado a 'Pending', 'Completed', 'Expired'
