@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EcoChallenge")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ffe45ec54de6b891dbf7a8a48280096d80dbe3ec")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f897aacfb1ed9b6bf4bb02ec188709294706df5b")]
 [assembly: System.Reflection.AssemblyProductAttribute("EcoChallenge")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EcoChallenge")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
